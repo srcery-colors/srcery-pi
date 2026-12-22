@@ -1,0 +1,14 @@
+{
+  "name": "srcery-pi",
+  "version": "0.1.0",
+  "description": "Srcery theme for Pi",
+  "keywords": ["pi-package"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/srcery-colors/srcery-pi.git"
+  },
+  "pi": {
+    "themes": ["./themes"]
+  }
+}
