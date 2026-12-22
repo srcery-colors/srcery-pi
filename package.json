@@ -1,14 +1,55 @@
 {
-  "name": "srcery-pi",
+  "name": "@srcery-colors/srcery-pi",
   "version": "0.1.0",
   "description": "Srcery theme for Pi",
-  "keywords": ["pi-package"],
-  "license": "MIT",
+  "keywords": [
+    "pi-package",
+    "srcery",
+    "theme",
+    "color-scheme",
+    "dark-theme"
+  ],
+  "homepage": "https://srcery.sh",
+  "bugs": {
+    "url": "https://github.com/srcery-colors/srcery-pi/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/srcery-colors/srcery-pi.git"
   },
+  "license": "MIT",
+  "files": [
+    "themes"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "pi": {
-    "themes": ["./themes"]
+    "themes": [
+      "./themes"
+    ],
+    "image": "https://raw.githubusercontent.com/srcery-colors/srcery-pi/main/assets/images/screenshot.png"
+  },
+  "scripts": {
+    "release": "semantic-release"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=26.13.0",
+      "onFail": "ignore"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": ">=12.0.0 <13.0.0",
+      "onFail": "ignore"
+    }
+  },
+  "devDependencies": {
+    "@semantic-release/changelog": "8.0.0",
+    "@semantic-release/exec": "8.0.0",
+    "@semantic-release/git": "12.0.0",
+    "conventional-changelog-conventionalcommits": "10.4.1",
+    "semantic-release": "26.0.2"
   }
 }
