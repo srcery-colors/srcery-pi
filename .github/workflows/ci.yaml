@@ -47,7 +47,7 @@ jobs:
     needs: [lockfile, zizmor]
     runs-on: ubuntu-slim
     timeout-minutes: 10
-    # contents: read checks out source for build and packaging.
+    # contents: read checks out the package and its lockfile.
     permissions:
       contents: read
     steps:
@@ -60,12 +60,13 @@ jobs:
         with:
           cache: true
           require-lockfile: true
-      - run: pnpm build
+      - run: node -e 'require("./themes/srcery.json")'
       - run: pnpm pack --dry-run
 
   release:
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # On GitHub Free, deployment protection rules require a public repository.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.repository.private
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: release
