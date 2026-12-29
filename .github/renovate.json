@@ -3,5 +3,17 @@
 
   "extends": ["github>srcery-colors/.github:renovate-config"],
 
-  "enabledManagers": ["custom.jsonata", "github-actions", "npm"]
+  "enabledManagers": ["custom.jsonata", "github-actions", "npm"],
+
+  "packageRules": [
+    {
+      "description": "Require manual merges until CI checks can be enforced",
+      "matchPackageNames": ["*"],
+      "automerge": false
+    },
+    {
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "automerge": false
+    }
+  ]
 }
