@@ -1,0 +1,11 @@
+# Local dependencies
+node_modules/
+.pnpm-store/
+
+# Package tarballs and debug logs
+*.tgz
+npm-debug.log*
+pnpm-debug.log*
+
+# macOS metadata
+.DS_Store
